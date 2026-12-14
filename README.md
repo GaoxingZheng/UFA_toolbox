@@ -40,10 +40,20 @@ Abbreviations: HDD -- Hard disk drive.
 For detailed step-by-step tutorials, please see the "UFA_toolbox_tutorial.pdf" to correctly use our UFA toolbox!
 Please cite our paper (https://dx.doi.org/10.21037/qims-23-847) if these codes are helpful in your study!
 
-### UFA toolbox download link （latest version: 2026-07）
+### UFA toolbox download link （latest version: 2026-12-14）
 
 For Chinese users, you can download the UFA toolbox from BaiduNet Disk (link: https://pan.baidu.com/s/1nSwxoQtRrrbeiO3-bQis0w; password: v9uw).
 For foreign users, you can download the UFA toolbox from Google Drive ([https://drive.google.com/file/d/1Xx3jxQIusQUAF9Ajy-AFQY_8SI-_7Nah/view?usp=sharing](https://drive.google.com/file/d/1Xx3jxQIusQUAF9Ajy-AFQY_8SI-_7Nah/view?usp=sharing)).
+
+## Changelog
+
+### 2026-12-14 — FSL cluster compatibility for CNS
+
+Updated all five CNS scripts that call FSL's clustering tool for WMH analysis. The change covers automatic segmentation and quantification, standalone lesion counting, and reanalysis after manual edits or changes to the periventricular distance or probability threshold.
+
+The scripts first look for `$FSLDIR/bin/fsl-cluster`, the [name introduced in FSL 6.0.6](https://fsl.fmrib.ox.ac.uk/fsl/docs/statistics/cluster.html). If it is unavailable, they check `$FSLDIR/bin/cluster` for older installations. If neither file is executable, the script reports an error and stops.
+
+Segmentation thresholds, output formats, and connectivity settings are unchanged. Standalone lesion counting retains 18-connectivity, and the other four scripts retain 26-connectivity.
 
 ## Contact
 
