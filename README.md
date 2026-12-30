@@ -43,9 +43,50 @@ Please cite our paper (https://dx.doi.org/10.21037/qims-23-847) if these codes a
 ### UFA toolbox download link （latest version: 2026-12-14）
 
 For Chinese users, you can download the UFA toolbox from BaiduNet Disk (link: https://pan.baidu.com/s/1nSwxoQtRrrbeiO3-bQis0w; password: v9uw).
-For foreign users, you can download the UFA toolbox from Google Drive ([https://drive.google.com/file/d/1WlZ5hQLCE17A4nAr9PTeEdUl3c_4WyJi/view?usp=sharing](https://drive.google.com/file/d/1WlZ5hQLCE17A4nAr9PTeEdUl3c_4WyJi/view?usp=sharing)).
+For foreign users, you can download the UFA toolbox from Google Drive ([https://drive.google.com/file/d/10YxS9E-9rfcaU8gxjESptcCkjolkgJsW/view?usp=sharing](https://drive.google.com/file/d/10YxS9E-9rfcaU8gxjESptcCkjolkgJsW/view?usp=sharing)).
 
 ## Changelog
+
+### 2026-12-29 — Corrected WMH cluster counts for lAAML and rPATMP
+
+The counting error originated in UBO Detector's WMH scripts. UFA inherited the same coding oversight in all five scripts bundled under `plugin/CNS_modified/`.
+
+In the upstream revisions linked below, the `lAAML` total used the right AAML counter, and the `rPATMP` total used the left PATMP counter. Depending on cluster order, this could inflate or reduce either total. All five scripts in UFA now increment each territory's own counter.
+
+```text
+plugin/CNS_modified/
+└── WMH_extraction/
+    ├── WMHextraction/
+    │   ├── WMHextraction_kNNdiscovery_Step3.sh
+    │   └── WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh
+    ├── cmd/
+    │   └── manEdt/
+    │       └── WMHext_reSegAftEdt.sh
+    ├── rext_probThr/
+    │   └── reSeg_reCal.sh
+    └── rext_PVmag/
+        └── reSegNewPVmag.sh
+```
+
+Each pair of line numbers lists `lAAML` first and `rPATMP` second. The UFA links show the corrections. The upstream links show the original assignments at the specified commits.
+
+| Script | UFA (fixed) | JiyangJiang/CNS (`dd720fd5`) | cheba-nil/CNS (`e10b67cd`) |
+|---|---:|---:|---:|
+| `WMHextraction_kNNdiscovery_Step3.sh` | [1034](plugin/CNS_modified/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1034) / [1089](plugin/CNS_modified/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1089) | [1111](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1111) / [1166](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1166) | [1021](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1021) / [1076](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3.sh#L1076) |
+| `WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh` | [474](plugin/CNS_modified/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L474) / [529](plugin/CNS_modified/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L529) | [461](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L461) / [516](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L516) | [461](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L461) / [516](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/WMHextraction/WMHextraction_kNNdiscovery_Step3_5_NoI_count.sh#L516) |
+| `WMHext_reSegAftEdt.sh` | [1105](plugin/CNS_modified/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1105) / [1160](plugin/CNS_modified/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1160) | [1092](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1092) / [1147](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1147) | [1092](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1092) / [1147](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/cmd/manEdt/WMHext_reSegAftEdt.sh#L1147) |
+| `reSeg_reCal.sh` | [1089](plugin/CNS_modified/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1089) / [1144](plugin/CNS_modified/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1144) | [1076](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1076) / [1131](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1131) | [1076](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1076) / [1131](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/rext_probThr/reSeg_reCal.sh#L1131) |
+| `reSegNewPVmag.sh` | [1095](plugin/CNS_modified/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1095) / [1150](plugin/CNS_modified/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1150) | [1082](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1082) / [1137](https://github.com/JiyangJiang/CNS/blob/dd720fd5a66d82951516b533952c2775dca34df2/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1137) | [1082](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1082) / [1137](https://github.com/cheba-nil/CNS/blob/e10b67cd32a00b5973545247a03fe27c03ee99b6/WMH_extraction/rext_PVmag/reSegNewPVmag.sh#L1137) |
+
+This fix leaves WMH segmentation, volumes, and size-specific counts unchanged. To check earlier results, compare `lAAML_WMHnoc_total` and `rPATMP_WMHnoc_total` with the sum of the four size categories (`punctuate`, `focal`, `medium`, and `confluent`) for the same territory and run.
+
+### 2026-12-29 — WMH plots and Word report export
+
+- [UFA_Bihemisphere_plot.m](UFA_Bihemisphere_plot.m) preserves the original magnitudes for both hemispheres and uses a symmetric scale in Figures 3–6.
+- [UFA_WMHplot_lobe.m](UFA_WMHplot_lobe.m) matches the left and right vertical scales within each of Figures 7 and 8. It corrects the cluster count labels in Figures 2, 7 and 8 and the legend for confluent lesions (≥ 50.625 mm³ on the standard 1.5 mm grid). Figure 7 now has extra space below the plot to prevent label clipping during export.
+- [UFA_Export_Word.m](UFA_Export_Word.m) exports and closes only the eight WMH figures and three U-fiber figures created for the current report. This prevents images from earlier reports from appearing in the new report and keeps previously open figures intact. WMH Figures 7 and 8 retain their original aspect ratios in Word.
+
+To update previously exported figures and reports, regenerate them from each participant's verified results.
 
 ### 2026-12-14 — FSL cluster compatibility for CNS
 
