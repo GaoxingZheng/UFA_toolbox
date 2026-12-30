@@ -2,7 +2,7 @@ Baidu Netdisk (link: https://pan.baidu.com/s/1nSwxoQtRrrbeiO3-bQis0w; password: 
 
 QIMS_UFA_toolbox/UFA_toolbox_github_packages.zip/plugin/
 
-1. CNS
+1. CNS_modified
 2. spm12
 3. FastSurfer
 4. Slicer-4.8.1-linux-amd64
